@@ -279,6 +279,9 @@ jobs:
             - name: Upstream security advisories
               run: python3 .github/scripts/upstream_advisories.py
 
+            - name: Report missing translation keys
+              run: python3 .github/scripts/missing_translations.py >> "$GITHUB_STEP_SUMMARY"
+
     assets:
         name: Assets / ${{ matrix.bundle }}
         runs-on: ubuntu-24.04
